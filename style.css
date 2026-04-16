@@ -1,0 +1,392 @@
+/* ===================================================================
+   CSS RESET & BASE
+   =================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ===================================================================
+   LAYOUT CONTAINER
+   =================================================================== */
+.app {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ===================================================================
+   HEADER
+   =================================================================== */
+.header {
+  margin-bottom: 3rem;
+}
+
+.header__title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.header__rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0.08) 100%);
+  margin-top: 1rem;
+}
+
+.header__subtitle {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 300;
+  color: #707070;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ===================================================================
+   CARD — reusable section wrapper
+   =================================================================== */
+.card {
+  background-color: #111111;
+  border: 1px solid #1e1e1e;
+  border-radius: 6px;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: #2a2a2a;
+}
+
+.card__label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #585858;
+  margin-bottom: 1rem;
+}
+
+/* ===================================================================
+   FILE UPLOAD ZONE
+   =================================================================== */
+.upload-zone {
+  position: relative;
+  border: 1px dashed #2a2a2a;
+  border-radius: 4px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.upload-zone:hover {
+  background-color: #161616;
+  border-color: #404040;
+}
+
+.upload-zone.is-dragover {
+  background-color: #1a1a1a;
+  border-color: #555555;
+}
+
+.upload-zone__icon {
+  display: block;
+  margin: 0 auto 0.75rem;
+  width: 32px;
+  height: 32px;
+  opacity: 0.35;
+}
+
+.upload-zone__text {
+  font-size: 0.875rem;
+  color: #888888;
+  line-height: 1.6;
+}
+
+.upload-zone__text strong {
+  color: #c0c0c0;
+  font-weight: 500;
+}
+
+.upload-zone__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ===================================================================
+   FILE STATUS BAR
+   =================================================================== */
+.file-status {
+  display: none;             /* shown when a file is loaded */
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #161616;
+  border: 1px solid #222222;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+.file-status.is-visible {
+  display: flex;
+}
+
+.file-status__name {
+  color: #cccccc;
+  font-weight: 500;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-status__count {
+  color: #666666;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ===================================================================
+   SELECTOR (number input + button)
+   =================================================================== */
+.selector {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.selector__input {
+  flex: 1;
+  background-color: #0e0e0e;
+  border: 1px solid #252525;
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: #e0e0e0;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  /* hide number spinners */
+  -moz-appearance: textfield;
+}
+
+.selector__input::-webkit-outer-spin-button,
+.selector__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.selector__input::placeholder {
+  color: #444444;
+}
+
+.selector__input:focus {
+  border-color: #505050;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.selector__btn {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 4px;
+  padding: 0.7rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.selector__btn:hover {
+  background-color: #d4d4d4;
+}
+
+.selector__btn:active {
+  transform: scale(0.97);
+  background-color: #b0b0b0;
+}
+
+.selector__btn:disabled {
+  background-color: #2a2a2a;
+  color: #555555;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===================================================================
+   RESULT DISPLAY
+   =================================================================== */
+.result {
+  display: none;            /* shown after a topic is selected */
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.result.is-visible {
+  display: block;
+}
+
+.result__topic {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+  padding: 1rem 0 0.5rem;
+  border-bottom: 1px solid #1e1e1e;
+  margin-bottom: 0.75rem;
+  word-break: break-word;
+}
+
+.result__meta {
+  font-size: 0.75rem;
+  color: #555555;
+  letter-spacing: 0.03em;
+}
+
+/* ===================================================================
+   HISTORY LOG
+   =================================================================== */
+.history {
+  display: none;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a transparent;
+}
+
+.history::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 2px;
+}
+
+.history.is-visible {
+  display: block;
+}
+
+.history__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #151515;
+  font-size: 0.8125rem;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+.history__item:last-child {
+  border-bottom: none;
+}
+
+.history__topic {
+  color: #999999;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 1rem;
+}
+
+.history__index {
+  color: #3d3d3d;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ===================================================================
+   ERROR / EMPTY MESSAGE
+   =================================================================== */
+.message {
+  display: none;
+  padding: 1rem;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  color: #777777;
+  text-align: center;
+  margin-top: 1rem;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+.message.is-visible {
+  display: block;
+}
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+.footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  color: #2e2e2e;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===================================================================
+   ANIMATIONS
+   =================================================================== */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media (max-width: 480px) {
+  .header__title {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .selector {
+    flex-direction: column;
+  }
+
+  .selector__btn {
+    width: 100%;
+  }
+}
